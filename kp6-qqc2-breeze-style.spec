@@ -2,7 +2,8 @@
 # Conditional build:
 %bcond_with	tests		# build with tests
 %define		kdeplasmaver	6.8.4
-%define		qtver		5.15.2
+%define		kfver		6.30.0
+%define		qtver		6.11.0
 %define		kpname		qqc2-breeze-style
 
 Summary:	QQC2StyleBridge
@@ -15,11 +16,20 @@ Source0:	https://download.kde.org/stable/plasma/%{kdeplasmaver}/%{kpname}-%{vers
 # Source0-md5:	a3d9a191ac99247c1b274f926ccd6f64
 URL:		http://www.kde.org/
 BuildRequires:	Qt6Core-devel >= %{qtver}
+BuildRequires:	Qt6DBus-devel >= %{qtver}
+BuildRequires:	Qt6Gui-devel >= %{qtver}
+BuildRequires:	Qt6Qml-devel >= %{qtver}
 BuildRequires:	Qt6Quick-devel >= %{qtver}
-BuildRequires:	Qt6Test-devel >= %{qtver}
 BuildRequires:	cmake >= 3.16.0
+BuildRequires:	kf6-extra-cmake-modules >= %{kfver}
+BuildRequires:	kf6-kcolorscheme-devel >= %{kfver}
+BuildRequires:	kf6-kconfig-devel >= %{kfver}
+BuildRequires:	kf6-kguiaddons-devel >= %{kfver}
+BuildRequires:	kf6-kiconthemes-devel >= %{kfver}
+BuildRequires:	kf6-kirigami-devel >= %{kfver}
+BuildRequires:	libstdc++-devel >= 6:10
 BuildRequires:	ninja
-BuildRequires:	rpmbuild(macros) >= 1.164
+BuildRequires:	rpmbuild(macros) >= 1.736
 BuildRequires:	tar >= 1:1.22
 BuildRequires:	xz
 BuildRequires:	zlib-devel
